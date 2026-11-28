@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Arcade - Terza Media</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Orbitron (Arcade/Cyber) & Inter (Leggibilità) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arcade: ['Orbitron', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              bg: '#090912',
+              card: '#131324',
+              border: '#252545',
+              purple: '#a855f7',
+              cyan: '#06b6d4',
+              green: '#22c55e',
+              pink: '#ec4899',
+              red: '#ef4444'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090912;
+      color: #f8fafc;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      min-height: 100vh;
+    }
+
+    .neon-text-cyan {
+      text-shadow: 0 0 10px rgba(6, 182, 212, 0.6), 0 0 20px rgba(6, 182, 212, 0.3);
+    }
+    .neon-text-purple {
+      text-shadow: 0 0 10px rgba(168, 85, 247, 0.6), 0 0 20px rgba(168, 85, 247, 0.3);
+    }
+    .neon-text-green {
+      text-shadow: 0 0 10px rgba(34, 197, 94, 0.6), 0 0 20px rgba(34, 197, 94, 0.3);
+    }
+
+    .arcade-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .arcade-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .btn-arcade {
+      transition: all 0.15s ease;
+    }
+    .btn-arcade:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes pulse-fast {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .animate-pulse-fast {
+      animation: pulse-fast 0.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #090912; }
+    ::-webkit-scrollbar-thumb { background: #2d2d52; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a855f7; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyber-purple selection:text-white">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-[#090912]/90 backdrop-blur-md border-b border-cyber-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <button onclick="navigate('home')" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyber-purple to-cyber-cyan flex items-center justify-center shadow-lg shadow-cyber-purple/30 group-hover:scale-105 transition">
+          <span class="text-xl">🕹️</span>
+        </div>
+        <div class="text-left">
+          <h1 class="font-arcade font-black text-lg sm:text-xl tracking-wider bg-gradient-to-r from-cyber-cyan via-white to-cyber-purple bg-clip-text text-transparent">
+            TECH ARCADE
+          </h1>
+          <p class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold -mt-1">Edizione Terza Media</p>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-2">
+        <button id="btn-back-home" onclick="navigate('home')" class="hidden btn-arcade px-4 py-2 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-cyan text-slate-200 hover:text-cyber-cyan font-semibold text-sm flex items-center gap-2">
+          <span>🏠</span> <span class="hidden sm:inline">Menu Giochi</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="space-y-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 py-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-purple/15 border border-cyber-purple/40 text-cyber-purple text-xs font-bold uppercase tracking-wider">
+          <span>⚡</span> 5 Giochi Interattivi per la Classe
+        </div>
+        <h2 class="font-arcade text-3xl sm:text-5xl font-black text-white tracking-tight">
+          Scegli la tua <span class="text-cyber-cyan neon-text-cyan">Missione</span>
+        </h2>
+        <p class="text-slate-400 text-base sm:text-lg">
+          Intelligenza Artificiale, Cybersecurity, Algoritmi e Coding: clicca su una scheda per iniziare a giocare sulla LIM o dal tuo dispositivo.
+        </p>
+      </div>
+
+      <!-- 5 GAME CARDS GRID -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Card 1: Prompt Battle -->
+        <div onclick="navigate('prompt')" class="arcade-card cursor-pointer bg-cyber-card border-2 border-cyber-border hover:border-cyber-purple rounded-2xl p-6 flex flex-col justify-between shadow-xl hover:shadow-cyber-purple/20">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-4xl bg-cyber-purple/15 p-3 rounded-2xl border border-cyber-purple/30">🎨</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyber-purple/20 text-purple-300 border border-cyber-purple/30">AI Generativa</span>
+            </div>
+            <h3 class="font-arcade text-xl font-bold text-white mb-2">1. Prompt Battle</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              Sfida all'ultimo prompt! Estrai un tema assurdo, avvia il timer da 2 minuti e fai votare la classe con il tabellone live.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-cyber-border/60 flex items-center justify-between text-cyber-purple font-bold text-sm">
+            <span>Gioca ora</span>
+            <span class="text-lg">→</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Umano o AI? -->
+        <div onclick="navigate('turing')" class="arcade-card cursor-pointer bg-cyber-card border-2 border-cyber-border hover:border-cyber-cyan rounded-2xl p-6 flex flex-col justify-between shadow-xl hover:shadow-cyber-cyan/20">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-4xl bg-cyber-cyan/15 p-3 rounded-2xl border border-cyber-cyan/30">🤖</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyber-cyan/20 text-cyan-300 border border-cyber-cyan/30">Test di Turing</span>
+            </div>
+            <h3 class="font-arcade text-xl font-bold text-white mb-2">2. Umano o AI?</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              8 round tra testi trap, scuse per i compiti e recensioni. Scommetti i tuoi punti e scopri gli indizi nascosti dell'AI.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-cyber-border/60 flex items-center justify-between text-cyber-cyan font-bold text-sm">
+            <span>Gioca ora</span>
+            <span class="text-lg">→</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Escape Room -->
+        <div onclick="navigate('escape')" class="arcade-card cursor-pointer bg-cyber-card border-2 border-cyber-border hover:border-cyber-green rounded-2xl p-6 flex flex-col justify-between shadow-xl hover:shadow-cyber-green/20">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-4xl bg-cyber-green/15 p-3 rounded-2xl border border-cyber-green/30">🔐</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyber-green/20 text-green-300 border border-cyber-green/30">Cybersecurity</span>
+            </div>
+            <h3 class="font-arcade text-xl font-bold text-white mb-2">3. Escape Room</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              "Hanno hackerato la scuola!" Supera 4 livelli (Phishing, Cesare, Binario, Social Engineering) in 20 minuti per salvare il Wi-Fi.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-cyber-border/60 flex items-center justify-between text-cyber-green font-bold text-sm">
+            <span>Avvia Terminale</span>
+            <span class="text-lg">→</span>
+          </div>
+        </div>
+
+        <!-- Card 4: L'Algoritmo Umano -->
+        <div onclick="navigate('algo')" class="arcade-card cursor-pointer bg-cyber-card border-2 border-cyber-border hover:border-cyber-pink rounded-2xl p-6 flex flex-col justify-between shadow-xl hover:shadow-cyber-pink/20">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-4xl bg-cyber-pink/15 p-3 rounded-2xl border border-cyber-pink/30">📱</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyber-pink/20 text-pink-300 border border-cyber-pink/30">Social & Dati</span>
+            </div>
+            <h3 class="font-arcade text-xl font-bold text-white mb-2">4. L'Algoritmo Umano</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              Simulatore di TikTok dal vivo! Estrai i cartelli per i Creator, cronometra la sfida e raggiungi 5 Like di fila.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-cyber-border/60 flex items-center justify-between text-cyber-pink font-bold text-sm">
+            <span>Apri Plancia</span>
+            <span class="text-lg">→</span>
+          </div>
+        </div>
+
+        <!-- Card 5: Debugga il Robot -->
+        <div onclick="navigate('robot')" class="arcade-card cursor-pointer bg-cyber-card border-2 border-cyber-border hover:border-amber-400 rounded-2xl p-6 flex flex-col justify-between shadow-xl hover:shadow-amber-400/20 md:col-span-2 lg:col-span-2">
+          <div class="flex flex-col sm:flex-row sm:items-start gap-6">
+            <div class="flex-1">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-4xl bg-amber-400/15 p-3 rounded-2xl border border-amber-400/30">🦾</span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">Coding & Debug</span>
+              </div>
+              <h3 class="font-arcade text-xl font-bold text-white mb-2">5. Debugga il Robot</h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                Doppia modalità! Gioca dal vivo in aula con il pulsante <strong class="text-red-400">CRASH! 💥</strong> oppure programma il robot nella <strong>Griglia 5x5</strong> con 3 livelli di difficoltà fino a conquistare il panino 🥪.
+              </p>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-cyber-border/60 flex items-center justify-between text-amber-400 font-bold text-sm">
+            <span>Inizia a Programmare</span>
+            <span class="text-lg">→</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== GAME 1: PROMPT BATTLE ==================== -->
+    <section id="view-prompt" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-cyber-border pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-cyber-purple">Gioco 1 • AI Generativa</span>
+          <h2 class="font-arcade text-2xl sm:text-3xl font-black text-white">🎨 Prompt Battle</h2>
+        </div>
+        <button onclick="pbNewChallenge()" class="btn-arcade px-6 py-3 rounded-xl bg-gradient-to-r from-cyber-purple to-fuchsia-600 text-white font-bold shadow-lg shadow-cyber-purple/30 flex items-center justify-center gap-2">
+          <span>🎲</span> Estrai Nuova Sfida
+        </button>
+      </div>
+
+      <!-- Challenge Box & Timer -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Challenge Card -->
+        <div class="lg:col-span-2 bg-cyber-card border-2 border-cyber-purple/50 rounded-2xl p-6 sm:p-8 flex flex-col justify-center relative overflow-hidden">
+          <div class="text-xs font-bold uppercase tracking-widest text-purple-400 mb-2">Sfida Attuale da Generare:</div>
+          <p id="pb-challenge-text" class="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
+            Clicca "Estrai Nuova Sfida" per iniziare!
+          </p>
+          <p class="text-slate-400 text-sm mt-4">
+            💡 <strong>Consiglio:</strong> Aggiungi stile artistico (es. <em>pixar, cyberpunk, fotorealistico, anime</em>), luci e dettagli divertenti per vincere!
+          </p>
+        </div>
+
+        <!-- Timer Card -->
+        <div class="bg-cyber-card border border-cyber-border rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Timer Squadre</span>
+              <span id="pb-timer-status" class="text-xs font-bold text-cyber-cyan">PRONTO</span>
+            </div>
+            <div id="pb-timer-display" class="font-arcade text-5xl font-black text-center text-white my-3 tracking-wider">
+              02:00
+            </div>
+            <!-- Progress Bar -->
+            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden mb-5">
+              <div id="pb-timer-bar" class="h-full bg-gradient-to-r from-cyber-cyan to-cyber-purple transition-all duration-500" style="width: 100%;"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="pbStartTimer()" class="btn-arcade py-2.5 rounded-xl bg-cyber-green/20 hover:bg-cyber-green/30 border border-cyber-green/50 text-green-300 font-bold text-sm">▶ Avvia</button>
+            <button onclick="pbPauseTimer()" class="btn-arcade py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 font-bold text-sm">⏸ Pausa</button>
+            <button onclick="pbResetTimer()" class="btn-arcade py-2.5 rounded-xl bg-slate-700/50 hover:bg-slate-700 border border-slate-600 text-slate-300 font-bold text-sm">↺ Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt Showcase & Scoreboard -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Area Prompt LIM -->
+        <div class="bg-cyber-card border border-cyber-border rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-arcade text-lg font-bold text-cyber-cyan">📝 Lavagna Prompt delle Squadre</h3>
+            <button onclick="document.getElementById('pb-prompt-input').value=''" class="text-xs text-slate-400 hover:text-white underline">Pulisci</button>
+          </div>
+          <textarea id="pb-prompt-input" rows="5" placeholder="Scrivi o incolla qui il prompt della squadra per mostrarlo in grande sulla LIM..." class="w-full bg-[#090912] border border-cyber-border focus:border-cyber-cyan rounded-xl p-4 text-white text-lg focus:outline-none resize-none"></textarea>
+          <div class="flex justify-end">
+            <button onclick="pbCopyPrompt()" id="pb-copy-btn" class="btn-arcade px-4 py-2 rounded-xl bg-cyber-cyan/20 hover:bg-cyber-cyan/30 border border-cyber-cyan/40 text-cyan-300 font-bold text-sm">
+              📋 Copia Prompt
+            </button>
+          </div>
+        </div>
+
+        <!-- Scoreboard 4 Squadre -->
+        <div class="bg-cyber-card border border-cyber-border rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-arcade text-lg font-bold text-cyber-purple">🏆 Votazione Live</h3>
+            <button onclick="pbResetScores()" class="text-xs text-slate-400 hover:text-red-400 underline">Azzera Voti</button>
+          </div>
+          <div id="pb-scoreboard" class="grid grid-cols-2 gap-4">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== GAME 2: UMANO O AI? ==================== -->
+    <section id="view-turing" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-cyber-border pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-cyber-cyan">Gioco 2 • Test di Turing Moderno</span>
+          <h2 class="font-arcade text-2xl sm:text-3xl font-black text-white">🤖 Umano o AI?</h2>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="px-4 py-2 rounded-xl bg-cyber-card border border-cyber-border text-sm font-bold">
+            Round: <span id="turing-round-num" class="text-cyber-cyan font-arcade">1 / 8</span>
+          </div>
+          <div class="px-4 py-2 rounded-xl bg-cyber-cyan/15 border border-cyber-cyan/40 text-sm font-bold">
+            Punti: <span id="turing-score" class="text-white font-arcade text-lg ml-1">100</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Container -->
+      <div id="turing-game-area" class="space-y-6">
+        <!-- Category Banner -->
+        <div class="bg-cyber-card border border-cyber-border rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span id="turing-cat-icon" class="text-2xl">🎤</span>
+            <div>
+              <div class="text-xs text-slate-400 uppercase font-bold">Categoria del Round</div>
+              <div id="turing-cat-title" class="text-lg font-bold text-white">Testo Trap</div>
+            </div>
+          </div>
+
+          <!-- Betting Controls -->
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase text-slate-400 mr-1">Scommetti:</span>
+            <button onclick="turingSetBet(10)" id="bet-10" class="turing-bet-btn px-3 py-1.5 rounded-lg font-arcade font-bold text-sm border transition">10 pt</button>
+            <button onclick="turingSetBet(25)" id="bet-25" class="turing-bet-btn px-3 py-1.5 rounded-lg font-arcade font-bold text-sm border transition">25 pt</button>
+            <button onclick="turingSetBet(50)" id="bet-50" class="turing-bet-btn px-3 py-1.5 rounded-lg font-arcade font-bold text-sm border transition">50 pt</button>
+          </div>
+        </div>
+
+        <p class="text-center text-lg font-bold text-cyan-300">
+          👇 Quale di questi due testi è stato scritto da un'INTELLIGENZA ARTIFICIALE?
+        </p>
+
+        <!-- Two Options -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <button id="turing-opt-A" onclick="turingAnswer('A')" class="text-left bg-cyber-card hover:bg-[#1a1a32] border-2 border-cyber-border hover:border-cyber-cyan rounded-2xl p-6 transition flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-arcade font-bold text-cyber-cyan text-lg">TESTO A</span>
+                <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 group-hover:bg-cyber-cyan group-hover:text-black font-bold transition">Scegli A come AI</span>
+              </div>
+              <p id="turing-text-A" class="text-slate-200 text-base sm:text-lg leading-relaxed whitespace-pre-line"></p>
+            </div>
+          </button>
+
+          <button id="turing-opt-B" onclick="turingAnswer('B')" class="text-left bg-cyber-card hover:bg-[#1a1a32] border-2 border-cyber-border hover:border-cyber-purple rounded-2xl p-6 transition flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-arcade font-bold text-cyber-purple text-lg">TESTO B</span>
+                <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 group-hover:bg-cyber-purple group-hover:text-white font-bold transition">Scegli B come AI</span>
+              </div>
+              <p id="turing-text-B" class="text-slate-200 text-base sm:text-lg leading-relaxed whitespace-pre-line"></p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Feedback Box -->
+        <div id="turing-feedback" class="hidden rounded-2xl p-6 border-2 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 id="turing-fb-title" class="font-arcade text-xl font-black"></h3>
+            <span id="turing-fb-points" class="font-arcade font-bold text-lg px-3 py-1 rounded-lg"></span>
+          </div>
+          <p id="turing-fb-explain" class="text-slate-200 text-base leading-relaxed"></p>
+          <div class="pt-2 flex justify-end">
+            <button onclick="turingNextRound()" class="btn-arcade px-6 py-3 rounded-xl bg-cyber-cyan text-black font-bold hover:bg-cyan-300">
+              Prossimo Round →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Summary -->
+      <div id="turing-summary" class="hidden bg-cyber-card border-2 border-cyber-cyan rounded-2xl p-8 text-center space-y-5 max-w-2xl mx-auto">
+        <div class="text-6xl">🏆</div>
+        <h3 class="font-arcade text-3xl font-black text-white">Test di Turing Completato!</h3>
+        <p class="text-slate-300 text-lg">Punteggio finale della classe:</p>
+        <div id="turing-final-score" class="font-arcade text-6xl font-black text-cyber-cyan neon-text-cyan">0</div>
+        <p id="turing-final-rank" class="text-purple-300 font-bold text-lg"></p>
+        <button onclick="turingRestart()" class="btn-arcade px-8 py-3 rounded-xl bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white font-bold text-lg">
+          🔄 Gioca Ancora
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ==================== GAME 3: ESCAPE ROOM ==================== -->
+    <section id="view-escape" class="hidden space-y-6">
+      <!-- Terminal Header -->
+      <div class="bg-[#050d08] border-2 border-cyber-green/60 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-lg shadow-cyber-green/10">
+        <div>
+          <div class="flex items-center gap-2 text-cyber-green font-mono text-xs font-bold uppercase">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyber-green animate-pulse-fast"></span>
+            SISTEMA SCOLASTICO COMPROMESSO • ACCESSO D'EMERGENZA
+          </div>
+          <h2 class="font-arcade text-2xl sm:text-3xl font-black text-white mt-1">🔐 Hanno Hackerato la Scuola!</h2>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="text-right">
+            <div class="text-[11px] font-mono text-slate-400 uppercase">Tempo Rimanente</div>
+            <div id="esc-timer" class="font-mono text-3xl font-bold text-cyber-green neon-text-green">20:00</div>
+          </div>
+          <button onclick="escReset()" class="btn-arcade px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-300 border border-slate-600">
+            ↺ Riavvia
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="grid grid-cols-4 gap-2 sm:gap-4">
+        <div id="esc-step-1" class="p-3 rounded-xl border font-mono text-xs sm:text-sm font-bold text-center transition">1. Phishing</div>
+        <div id="esc-step-2" class="p-3 rounded-xl border font-mono text-xs sm:text-sm font-bold text-center transition">2. Cesare</div>
+        <div id="esc-step-3" class="p-3 rounded-xl border font-mono text-xs sm:text-sm font-bold text-center transition">3. Binario</div>
+        <div id="esc-step-4" class="p-3 rounded-xl border font-mono text-xs sm:text-sm font-bold text-center transition">4. Social Eng.</div>
+      </div>
+
+      <!-- LEVEL 1: PHISHING -->
+      <div id="esc-lvl-1" class="esc-panel bg-[#0a120e] border border-cyber-green/40 rounded-2xl p-6 space-y-5 font-mono">
+        <div class="flex items-center justify-between border-b border-cyber-green/20 pb-3">
+          <h3 class="text-cyber-green text-lg font-bold">> LIVELLO 1: ANALISI PHISHING</h3>
+          <span class="text-xs text-slate-400">Trova il dominio sospetto</span>
+        </div>
+        <p class="text-slate-300 font-sans text-sm sm:text-base">
+          L'attacco è partito da una finta email arrivata alla segreteria. Esamina l'email qui sotto, clicca sugli elementi per ispezionarli e inserisci il <strong>dominio sospetto</strong> del mittente (la parte dopo la @) per bloccare l'attacco.
+        </p>
+
+        <!-- Fake Email UI -->
+        <div class="bg-slate-900 border border-slate-700 rounded-xl p-5 font-sans text-sm space-y-3 text-slate-200">
+          <div class="border-b border-slate-700 pb-3 space-y-1">
+            <div><span class="text-slate-400">Da:</span> <button onclick="escPhishHint('mittente')" class="underline decoration-dotted text-amber-300 hover:text-amber-200 font-mono">segreteria@scuola-sicura-login.ru</button></div>
+            <div><span class="text-slate-400">A:</span> <span class="text-slate-300">tutti.docenti@istitutomedia.edu.it</span></div>
+            <div><span class="text-slate-400">Oggetto:</span> <button onclick="escPhishHint('oggetto')" class="underline decoration-dotted text-white font-bold">URGENTE!! PASSWORD SCADUTA OGGI - RISCHIO BLOCCO VOTI</button></div>
+          </div>
+          <p>Gentile Utente,</p>
+          <p>Il registro elettronico verrà cancellato tra 2 ore. <button onclick="escPhishHint('link')" class="text-cyan-400 underline font-bold">CLICCA QUI SUBITO</button> per inserire la tua password e salvare i dati della classe.</p>
+          <p class="text-slate-400 text-xs">Saluti, La Dirigenza Scolastica.</p>
+        </div>
+
+        <div id="esc-phish-clue" class="hidden p-3 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-200 text-sm font-sans"></div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <input id="esc-input-1" type="text" placeholder="Es: dominio-falso.com" class="flex-1 bg-black border border-cyber-green/50 rounded-xl px-4 py-3 text-cyber-green focus:outline-none focus:border-cyber-green" />
+          <button onclick="escCheckLevel(1)" class="btn-arcade px-6 py-3 rounded-xl bg-cyber-green text-black font-bold hover:bg-green-400">SBLOCCA LIVELLO 1</button>
+        </div>
+        <p id="esc-err-1" class="hidden text-red-400 text-sm font-sans font-bold"></p>
+      </div>
+
+      <!-- LEVEL 2: CAESAR CIPHER -->
+      <div id="esc-lvl-2" class="esc-panel hidden bg-[#0a120e] border border-cyber-green/40 rounded-2xl p-6 space-y-5 font-mono">
+        <div class="flex items-center justify-between border-b border-cyber-green/20 pb-3">
+          <h3 class="text-cyber-green text-lg font-bold">> LIVELLO 2: CIFRARIO DI CESARE</h3>
+          <span class="text-xs text-slate-400">Decifra la parola chiave</span>
+        </div>
+        <p class="text-slate-300 font-sans text-sm sm:text-base">
+          Abbiamo intercettato la parola chiave dell'hacker, ma è cifrata! Usa il <strong>Decodificatore Interattivo</strong> qui sotto spostando il cursore fino a leggere una parola italiana di senso compiuto (indizio: riguarda la sicurezza di rete).
+        </p>
+
+        <div class="bg-black border border-cyber-green/30 rounded-xl p-5 text-center space-y-4">
+          <div>
+            <div class="text-xs text-slate-400 uppercase mb-1">Messaggio Intercettato:</div>
+            <div class="text-3xl sm:text-4xl font-bold tracking-[0.25em] text-amber-400">ILUHZDOO</div>
+          </div>
+
+          <!-- Interactive Caesar Slider -->
+          <div class="max-w-md mx-auto pt-3 border-t border-slate-800 space-y-2">
+            <label class="text-xs text-cyber-cyan block">Spostamento (Shift): <span id="caesar-shift-val" class="font-bold text-white text-base">0</span></label>
+            <input id="caesar-slider" type="range" min="0" max="25" value="0" oninput="escUpdateCaesar()" class="w-full accent-cyber-green cursor-pointer" />
+            <div class="text-xs text-slate-400 uppercase mt-2">Risultato Decifrato:</div>
+            <div id="caesar-preview" class="text-2xl sm:text-3xl font-bold tracking-[0.25em] text-cyber-green">ILUHZDOO</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <input id="esc-input-2" type="text" placeholder="Inserisci la parola decifrata..." class="flex-1 bg-black border border-cyber-green/50 rounded-xl px-4 py-3 text-cyber-green uppercase focus:outline-none focus:border-cyber-green" />
+          <button onclick="escCheckLevel(2)" class="btn-arcade px-6 py-3 rounded-xl bg-cyber-green text-black font-bold hover:bg-green-400">SBLOCCA LIVELLO 2</button>
+        </div>
+        <p id="esc-err-2" class="hidden text-red-400 text-sm font-sans font-bold"></p>
+      </div>
+
+      <!-- LEVEL 3: BINARY CODE -->
+      <div id="esc-lvl-3" class="esc-panel hidden bg-[#0a120e] border border-cyber-green/40 rounded-2xl p-6 space-y-5 font-mono">
+        <div class="flex items-center justify-between border-b border-cyber-green/20 pb-3">
+          <h3 class="text-cyber-green text-lg font-bold">> LIVELLO 3: CODICE BINARIO</h3>
+          <span class="text-xs text-slate-400">Ricava il PIN a 4 cifre</span>
+        </div>
+        <p class="text-slate-300 font-sans text-sm sm:text-base">
+          Il router della scuola richiede un <strong>PIN numerico a 4 cifre</strong>. Converti i 4 gruppi binari usando la tabella di riferimento qui sotto!
+        </p>
+
+        <div class="bg-black border border-cyber-green/30 rounded-xl p-5 text-center">
+          <div class="text-xs text-slate-400 uppercase mb-2">Sequenza Binaria del Router:</div>
+          <div class="flex flex-wrap justify-center gap-3 sm:gap-6 text-2xl sm:text-3xl font-bold text-cyber-cyan">
+            <span class="px-3 py-1 bg-slate-900 rounded-lg border border-slate-700">0101</span>
+            <span class="px-3 py-1 bg-slate-900 rounded-lg border border-slate-700">0010</span>
+            <span class="px-3 py-1 bg-slate-900 rounded-lg border border-slate-700">1001</span>
+            <span class="px-3 py-1 bg-slate-900 rounded-lg border border-slate-700">0111</span>
+          </div>
+        </div>
+
+        <!-- Mini Binary Table -->
+        <div class="grid grid-cols-5 sm:grid-cols-10 gap-2 text-center text-xs">
+          <div class="bg-slate-900 p-2 rounded border border-slate-800"><div class="text-slate-400">0</div><div class="text-cyber-green font-bold">0000</div></div>
+          <div class="bg-slate-900 p-2 rounded border border-slate-800"><div class="text-slate-400">1</div><div class="text-cyber-green font-bold">0001</div></div>
+          <div class="bg-slate-900 p-2 rounded border border-slate-800"><div class="text-slate-400">2</div><div class="text-cyber-green font-bold">0010</div></div>
+          <div class="bg-slate-900 p-2 rounded border border-slate-800"><div class="text-slate-400">3</div><div class="text-cyber-green font-bold">0011</div></div>
+          <div class="bg-slate-900 p-2 rounded border border-slate-800"><div class="text-slate-400">4</div><div class="text-cyber-green font-bold">0100</div></div>
+          <div class="bg-slate-900 p-2 rounded border border-slate-800"><div class="text-slate-400">5</div><div class="text-cyber-green font-bold">0101</div></div>
+          <div class="bg-slate-900 p-2 rounded border border-slate-800"><div class="text-slate-400">6</div><div class="text-cyber-green font-bold">0110</div></div>
+          <div class="bg-slate-900 p-2 rounded border border-slate-800"><div class="text-slate-400">7</div><div class="text-cyber-green font-bold">0111</div></div>
+          <div class="bg-slate-900 p-2 rounded border border-slate-800"><div class="text-slate-400">8</div><div class="text-cyber-green font-bold">1000</div></div>
+          <div class="bg-slate-900 p-2 rounded border border-slate-800"><div class="text-slate-400">9</div><div class="text-cyber-green font-bold">1001</div></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <input id="esc-input-3" type="text" maxlength="4" placeholder="PIN a 4 cifre (es: 1234)" class="flex-1 bg-black border border-cyber-green/50 rounded-xl px-4 py-3 text-cyber-green focus:outline-none focus:border-cyber-green" />
+          <button onclick="escCheckLevel(3)" class="btn-arcade px-6 py-3 rounded-xl bg-cyber-green text-black font-bold hover:bg-green-400">SBLOCCA LIVELLO 3</button>
+        </div>
+        <p id="esc-err-3" class="hidden text-red-400 text-sm font-sans font-bold"></p>
+      </div>
+
+      <!-- LEVEL 4: SOCIAL ENGINEERING -->
+      <div id="esc-lvl-4" class="esc-panel hidden bg-[#0a120e] border border-cyber-green/40 rounded-2xl p-6 space-y-5 font-mono">
+        <div class="flex items-center justify-between border-b border-cyber-green/20 pb-3">
+          <h3 class="text-cyber-green text-lg font-bold">> LIVELLO 4: SOCIAL ENGINEERING</h3>
+          <span class="text-xs text-slate-400">Indovina la password del Prof. Rossi</span>
+        </div>
+        <p class="text-slate-300 font-sans text-sm sm:text-base">
+          Ultimo ostacolo! Per riavviare il Wi-Fi serve la password dell'amministratore (il <strong>Prof. Rossi</strong>). Sappiamo che usa una password debole composta da: <strong>Nome del suo cane + Anno di nascita</strong> (tutto attaccato, senza spazi). Analizza i suoi 3 post social!
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-sans">
+          <div class="bg-slate-900 border border-slate-700 rounded-xl p-4 space-y-2">
+            <div class="flex items-center gap-2 text-xs text-slate-400 font-bold"><span>🐶</span> @ProfRossi_Official</div>
+            <p class="text-slate-200 text-sm">"Domenica al parco con il mio fedele golden retriever <strong>Rex</strong>! Non sta fermo un secondo 😂❤️"</p>
+          </div>
+          <div class="bg-slate-900 border border-slate-700 rounded-xl p-4 space-y-2">
+            <div class="flex items-center gap-2 text-xs text-slate-400 font-bold"><span>🎂</span> @ProfRossi_Official</div>
+            <p class="text-slate-200 text-sm">"Grazie a tutti per gli auguri! Essere nato nel <strong>1984</strong> significa avere ancora lo spirito degli anni '80! 🎉"</p>
+          </div>
+          <div class="bg-slate-900 border border-slate-700 rounded-xl p-4 space-y-2">
+            <div class="flex items-center gap-2 text-xs text-slate-400 font-bold"><span>⚽</span> @ProfRossi_Official</div>
+            <p class="text-slate-200 text-sm">"Che partita ieri sera! Forza <strong>Napoli</strong> sempre nel cuore 💙"</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <input id="esc-input-4" type="text" placeholder="Password (es: NomeCaneAnno)" class="flex-1 bg-black border border-cyber-green/50 rounded-xl px-4 py-3 text-cyber-green focus:outline-none focus:border-cyber-green" />
+          <button onclick="escCheckLevel(4)" class="btn-arcade px-6 py-3 rounded-xl bg-cyber-green text-black font-bold hover:bg-green-400">RIPRISTINA WI-FI</button>
+        </div>
+        <p id="esc-err-4" class="hidden text-red-400 text-sm font-sans font-bold"></p>
+      </div>
+
+      <!-- VICTORY SCREEN -->
+      <div id="esc-victory" class="hidden bg-[#051a0d] border-2 border-cyber-green rounded-2xl p-8 text-center space-y-4">
+        <div class="text-6xl">📡✅</div>
+        <h3 class="font-arcade text-3xl sm:text-4xl font-black text-cyber-green neon-text-green">WI-FI RIPRISTINATO!</h3>
+        <p class="text-slate-200 text-lg max-w-xl mx-auto">
+          Ottimo lavoro, squadra! Avete neutralizzato l'attacco hacker e salvato i sistemi della scuola.
+        </p>
+        <div class="inline-block px-6 py-3 rounded-xl bg-black/60 border border-cyber-green/40 font-mono text-xl text-white">
+          Tempo impiegato: <span id="esc-time-used" class="text-cyber-green font-bold">00:00</span>
+        </div>
+        <div class="pt-3">
+          <button onclick="escReset()" class="btn-arcade px-6 py-3 rounded-xl bg-cyber-green text-black font-bold">🔄 Gioca Nuova Partita</button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== GAME 4: L'ALGORITMO UMANO ==================== -->
+    <section id="view-algo" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-cyber-border pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-cyber-pink">Gioco 4 • Simulatore TikTok dal Vivo</span>
+          <h2 class="font-arcade text-2xl sm:text-3xl font-black text-white">📱 L'Algoritmo Umano</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="px-4 py-2 rounded-xl bg-cyber-card border border-cyber-border font-mono text-xl font-bold text-cyber-cyan" id="algo-stopwatch">00:00</div>
+          <button onclick="algoToggleWatch()" id="algo-watch-btn" class="btn-arcade px-4 py-2 rounded-xl bg-cyber-cyan/20 border border-cyber-cyan/50 text-cyan-300 font-bold text-sm">▶ Start</button>
+          <button onclick="algoReset()" class="btn-arcade px-4 py-2 rounded-xl bg-slate-800 border border-slate-600 text-slate-300 font-bold text-sm">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Left: Creator Topic Generator -->
+        <div class="bg-cyber-card border-2 border-cyber-border rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">Cartello per i Content Creator</div>
+            <p class="text-sm text-slate-400 mb-4">Estrai un argomento casuale da assegnare ai compagni che faranno i Creator davanti all'Utente:</p>
+            <div id="algo-topic-card" class="bg-[#090912] border-2 border-cyber-pink/50 rounded-2xl p-8 text-center">
+              <div id="algo-topic-emoji" class="text-6xl mb-3">🎬</div>
+              <div id="algo-topic-name" class="font-arcade text-3xl sm:text-4xl font-black text-white">PREMI ESTRAI</div>
+            </div>
+          </div>
+          <button onclick="algoDrawTopic()" class="btn-arcade w-full py-4 rounded-xl bg-gradient-to-r from-cyber-pink to-cyber-purple text-white font-arcade font-bold text-lg shadow-lg shadow-cyber-pink/25">
+            🎲 ESTRAI ARGOMENTO CREATOR
+          </button>
+        </div>
+
+        <!-- Right: User Controls & Streak -->
+        <div class="bg-cyber-card border-2 border-cyber-border rounded-2xl p-6 flex flex-col justify-between space-y-6">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Obiettivo Algoritmo: 5 Like di Fila</span>
+              <span id="algo-streak-text" class="font-arcade font-bold text-cyber-green text-lg">0 / 5</span>
+            </div>
+            <!-- 5 Streak Dots -->
+            <div class="grid grid-cols-5 gap-3 mb-6">
+              <div id="algo-dot-1" class="h-4 rounded-full bg-slate-800 border border-slate-700 transition-all"></div>
+              <div id="algo-dot-2" class="h-4 rounded-full bg-slate-800 border border-slate-700 transition-all"></div>
+              <div id="algo-dot-3" class="h-4 rounded-full bg-slate-800 border border-slate-700 transition-all"></div>
+              <div id="algo-dot-4" class="h-4 rounded-full bg-slate-800 border border-slate-700 transition-all"></div>
+              <div id="algo-dot-5" class="h-4 rounded-full bg-slate-800 border border-slate-700 transition-all"></div>
+            </div>
+
+            <p class="text-center text-slate-300 text-sm mb-4">Pulsantiera dell'<strong>Utente</strong>:</p>
+            <div class="grid grid-cols-2 gap-4">
+              <button onclick="algoVote(false)" class="btn-arcade py-8 rounded-2xl bg-red-500/15 hover:bg-red-500/25 border-2 border-red-500/60 text-red-400 flex flex-col items-center justify-center gap-2">
+                <span class="text-5xl">❌</span>
+                <span class="font-arcade font-black text-xl">SWIPE</span>
+                <span class="text-xs text-red-300/80">(Azzera la serie)</span>
+              </button>
+              <button onclick="algoVote(true)" class="btn-arcade py-8 rounded-2xl bg-cyber-green/15 hover:bg-cyber-green/25 border-2 border-cyber-green/60 text-green-400 flex flex-col items-center justify-center gap-2">
+                <span class="text-5xl">❤️</span>
+                <span class="font-arcade font-black text-xl">LIKE</span>
+                <span class="text-xs text-green-300/80">(+1 alla serie)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Bubble Educational Box -->
+          <div id="algo-win-box" class="hidden p-4 rounded-xl bg-cyber-purple/20 border-2 border-cyber-purple space-y-2">
+            <h4 class="font-arcade font-bold text-cyber-cyan text-lg">🎯 OBIETTIVO RAGGIUNTO! Ecco cos'è una Filter Bubble:</h4>
+            <p class="text-sm text-slate-200 leading-relaxed">
+              L'Algoritmo ha appena capito i gusti dell'Utente! Su TikTok, YouTube e Instagram succede la stessa cosa: l'algoritmo ti mostra solo ciò che ti fa mettere Like, chiudendoti in una <strong>"bolla" (Filter Bubble)</strong> dove vedi sempre gli stessi argomenti e opinioni.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== GAME 5: DEBUGGA IL ROBOT ==================== -->
+    <section id="view-robot" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-cyber-border pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Gioco 5 • Pensiero Computazionale</span>
+          <h2 class="font-arcade text-2xl sm:text-3xl font-black text-white">🦾 Debugga il Robot</h2>
+        </div>
+        <!-- Mode Switcher -->
+        <div class="flex bg-cyber-card p-1.5 rounded-xl border border-cyber-border">
+          <button id="tab-robot-grid" onclick="robotSwitchMode('grid')" class="px-4 py-2 rounded-lg font-bold text-sm transition bg-amber-400 text-black">
+            🎮 Simulatore Griglia 5x5
+          </button>
+          <button id="tab-robot-class" onclick="robotSwitchMode('class')" class="px-4 py-2 rounded-lg font-bold text-sm transition text-slate-400 hover:text-white">
+            🏫 Modalità Classe (Unplugged)
+          </button>
+        </div>
+      </div>
+
+      <!-- MODE A: GRID SIMULATOR -->
+      <div id="robot-mode-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: 5x5 Grid -->
+        <div class="lg:col-span-6 bg-cyber-card border border-cyber-border rounded-2xl p-6 flex flex-col items-center space-y-4">
+          <div class="w-full flex items-center justify-between">
+            <span class="font-arcade text-sm font-bold text-amber-400">LIVELLO <span id="rob-lvl-num">1</span> / 3</span>
+            <div class="flex gap-2">
+              <button onclick="robLoadLevel(0)" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-600">Lv 1</button>
+              <button onclick="robLoadLevel(1)" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-600">Lv 2</button>
+              <button onclick="robLoadLevel(2)" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-600">Lv 3</button>
+            </div>
+          </div>
+
+          <!-- 5x5 Board -->
+          <div id="rob-grid" class="grid grid-cols-5 gap-2 w-full max-w-[360px] aspect-square bg-[#090912] p-3 rounded-2xl border-2 border-cyber-border">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Status Message -->
+          <div id="rob-status" class="w-full text-center p-3 rounded-xl bg-slate-900 border border-slate-700 text-sm font-bold text-slate-300">
+            Porta il Robot 🤖 fino al Panino 🥪 evitando i banchi 🧱!
+          </div>
+        </div>
+
+        <!-- Right: Code Builder -->
+        <div class="lg:col-span-6 bg-cyber-card border border-cyber-border rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <h3 class="font-arcade text-lg font-bold text-white">1. Costruisci il Codice</h3>
+            <div class="grid grid-cols-3 gap-3">
+              <button onclick="robAddCmd('FWD')" class="btn-arcade py-3 px-2 rounded-xl bg-cyber-cyan/20 hover:bg-cyber-cyan/30 border border-cyber-cyan/50 text-cyan-300 font-bold text-sm flex flex-col items-center gap-1">
+                <span class="text-xl">⬆️</span> AVANTI
+              </button>
+              <button onclick="robAddCmd('LEFT')" class="btn-arcade py-3 px-2 rounded-xl bg-cyber-purple/20 hover:bg-cyber-purple/30 border border-cyber-purple/50 text-purple-300 font-bold text-sm flex flex-col items-center gap-1">
+                <span class="text-xl">↩️</span> GIRA SX
+              </button>
+              <button onclick="robAddCmd('RIGHT')" class="btn-arcade py-3 px-2 rounded-xl bg-cyber-purple/20 hover:bg-cyber-purple/30 border border-cyber-purple/50 text-purple-300 font-bold text-sm flex flex-col items-center gap-1">
+                <span class="text-xl">↪️</span> GIRA DX
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <h3 class="font-arcade text-sm font-bold text-slate-400 uppercase">Sequenza Istruzioni (<span id="rob-cmd-count">0</span>)</h3>
+              <div class="flex gap-3">
+                <button onclick="robPopCmd()" class="text-xs text-amber-400 hover:underline font-bold">⌫ Rimuovi ultimo</button>
+                <button onclick="robClearCmds()" class="text-xs text-red-400 hover:underline font-bold">🗑️ Svuota</button>
+              </div>
+            </div>
+
+            <!-- Code Queue -->
+            <div id="rob-cmd-list" class="min-h-[120px] max-h-[180px] overflow-y-auto bg-[#090912] border border-cyber-border rounded-xl p-3 flex flex-wrap gap-2 content-start">
+              <span class="text-slate-500 text-sm italic">Clicca i pulsanti qui sopra per aggiungere istruzioni...</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <button onclick="robResetPos()" class="btn-arcade py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold">
+              ↺ Riporta all'Inizio
+            </button>
+            <button id="rob-run-btn" onclick="robRun()" class="btn-arcade py-3.5 rounded-xl bg-gradient-to-r from-cyber-green to-emerald-600 text-black font-arcade font-black text-base shadow-lg shadow-cyber-green/25">
+              ▶ ESEGUI CODICE
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE B: UNPLUGGED CLASSROOM -->
+      <div id="robot-mode-class" class="hidden grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-cyber-card border-2 border-amber-400/50 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Missione dal Vivo per il Volontario</span>
+            <p id="rob-mission-text" class="text-2xl sm:text-3xl font-extrabold text-white mt-3 leading-snug">
+              Premi il pulsante per estrarre una missione!
+            </p>
+            <p class="text-sm text-slate-400 mt-4">
+              Ricorda: il Robot umano esegue gli ordini in modo <strong>estremamente letterale</strong>!
+            </p>
+          </div>
+          <button onclick="robNewMission()" class="btn-arcade w-full py-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-arcade font-black text-lg">
+            🎲 ESTRAI NUOVA MISSIONE
+          </button>
+        </div>
+
+        <div class="bg-cyber-card border-2 border-red-500/40 rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center space-y-5">
+          <div class="text-xs font-bold uppercase tracking-widest text-red-400">Bug / Errori Rilevati</div>
+          <div id="rob-bug-count" class="font-arcade text-6xl font-black text-white">0</div>
+          <button onclick="robTriggerCrash()" class="btn-arcade w-full max-w-xs py-6 rounded-2xl bg-gradient-to-b from-red-500 to-red-700 hover:from-red-400 hover:to-red-600 text-white font-arcade font-black text-2xl shadow-xl shadow-red-600/30 border-2 border-red-300/40">
+            💥 CRASH!
+          </button>
+          <button onclick="robResetBugs()" class="text-xs text-slate-400 hover:text-white underline">Azzera contatore bug</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // ---------- NAVIGATION ----------
+    const views = ['home', 'prompt', 'turing', 'escape', 'algo', 'robot'];
+    function navigate(target) {
+      views.forEach(v => {
+        document.getElementById('view-' + v).classList.add('hidden');
+      });
+      document.getElementById('view-' + target).classList.remove('hidden');
+      const backBtn = document.getElementById('btn-back-home');
+      if (target === 'home') backBtn.classList.add('hidden');
+      else backBtn.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Start escape room timer when entering escape room if not started
+      if (target === 'escape' && !escTimerInterval && !escFinished) {
+        escStartTimer();
+      }
+    }
+
+    // ---------- GAME 1: PROMPT BATTLE ----------
+    const pbChallenges = [
+      "Un panda gamer che ha appena perso una partita a Fortnite in una stanza cyberpunk",
+      "Un prof di matematica trasformato in boss finale di Minecraft",
+      "Un gatto DJ che fa ballare una classe di terza media su Marte",
+      "Una pizza margherita che guida una Ferrari nel traffico di Napoli in stile anime",
+      "Un dinosauro con le cuffie da gaming che cerca di fare i compiti di storia",
+      "La nostra scuola galleggiante nello spazio con studenti in tuta futuristica",
+      "Un cane chihuahua vestito da imperatore romano che conquista il Colosseo",
+      "Un robot casalingo che esplode mentre prova a cucinare la carbonara",
+      "Un pinguino rapper sul palco di Sanremo con luci neon viola e ciano",
+      "Uno zaino scolastico che prende vita e scappa via urlando prima della verifica",
+      "Un alieno confuso che prova a usare un distributore automatico di merendine",
+      "Un calciatore fatto interamente di mattoncini LEGO che segna in rovesciata"
+    ];
+    let pbLastIdx = -1;
+    let pbTimeLeft = 120;
+    let pbInterval = null;
+    let pbScores = [0, 0, 0, 0];
+
+    function pbNewChallenge() {
+      let idx;
+      do { idx = Math.floor(Math.random() * pbChallenges.length); } while (idx === pbLastIdx);
+      pbLastIdx = idx;
+      document.getElementById('pb-challenge-text').textContent = `"${pbChallenges[idx]}"`;
+      pbResetTimer();
+    }
+
+    function pbUpdateTimerUI() {
+      const m = String(Math.floor(pbTimeLeft / 60)).padStart(2, '0');
+      const s = String(pbTimeLeft % 60).padStart(2, '0');
+      document.getElementById('pb-timer-display').textContent = `${m}:${s}`;
+      const pct = (pbTimeLeft / 120) * 100;
+      document.getElementById('pb-timer-bar').style.width = pct + '%';
+    }
+
+    function pbStartTimer() {
+      if (pbInterval || pbTimeLeft <= 0) return;
+      document.getElementById('pb-timer-status').textContent = 'IN CORSO...';
+      document.getElementById('pb-timer-status').className = 'text-xs font-bold text-cyber-green animate-pulse-fast';
+      pbInterval = setInterval(() => {
+        pbTimeLeft--;
+        pbUpdateTimerUI();
+        if (pbTimeLeft <= 0) {
+          clearInterval(pbInterval);
+          pbInterval = null;
+          document.getElementById('pb-timer-status').textContent = 'TEMPO SCADUTO!';
+          document.getElementById('pb-timer-status').className = 'text-xs font-bold text-red-400';
+        }
+      }, 1000);
+    }
+
+    function pbPauseTimer() {
+      clearInterval(pbInterval);
+      pbInterval = null;
+      document.getElementById('pb-timer-status').textContent = 'IN PAUSA';
+      document.getElementById('pb-timer-status').className = 'text-xs font-bold text-amber-400';
+    }
+
+    function pbResetTimer() {
+      clearInterval(pbInterval);
+      pbInterval = null;
+      pbTimeLeft = 120;
+      pbUpdateTimerUI();
+      document.getElementById('pb-timer-status').textContent = 'PRONTO';
+      document.getElementById('pb-timer-status').className = 'text-xs font-bold text-cyber-cyan';
+    }
+
+    function pbRenderScoreboard() {
+      const colors = ['border-cyber-purple/50 text-purple-300', 'border-cyber-cyan/50 text-cyan-300', 'border-cyber-green/50 text-green-300', 'border-cyber-pink/50 text-pink-300'];
+      const container = document.getElementById('pb-scoreboard');
+      container.innerHTML = pbScores.map((score, i) => `
+        <div class="bg-[#090912] border ${colors[i]} rounded-xl p-4 flex flex-col items-center justify-between gap-2">
+          <span class="font-bold text-sm uppercase">Squadra ${i + 1}</span>
+          <span class="font-arcade text-3xl font-black text-white">${score}</span>
+          <button onclick="pbAddVote(${i})" class="btn-arcade w-full py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs">+1 Voto</button>
+        </div>
+      `).join('');
+    }
+
+    function pbAddVote(teamIdx) {
+      pbScores[teamIdx]++;
+      pbRenderScoreboard();
+    }
+
+    function pbResetScores() {
+      pbScores = [0, 0, 0, 0];
+      pbRenderScoreboard();
+    }
+
+    function pbCopyPrompt() {
+      const el = document.getElementById('pb-prompt-input');
+      el.select();
+      document.execCommand('copy');
+      const btn = document.getElementById('pb-copy-btn');
+      btn.textContent = '✅ Copiato!';
+      setTimeout(() => btn.textContent = '📋 Copia Prompt', 1500);
+    }
+
+    // ---------- GAME 2: UMANO O AI? ----------
+    const turingRounds = [
+      {
+        cat: "Scusa per i compiti non fatti", icon: "🎒",
+        A: "Prof giuro che li avevo fatti ieri sera ma mio fratello piccolo ci ha rovesciato sopra il succo alla pera e il quaderno è diventato tipo cartapesta, se vuole le mando la foto appena torno a casa.",
+        B: "Gentile Professore, mi dispiace profondamente informarla che, a causa di un imprevisto domestico di natura tecnologica, non mi è stato possibile completare l'elaborato assegnato. Mi impegno a recuperarlo tempestivamente.",
+        ai: "B",
+        explain: "Il Testo B è dell'AI: usa un linguaggio eccessivamente formale e generico ('imprevisto domestico di natura tecnologica', 'tempestivamente') tipico dei modelli linguistici, mentre il Testo A ha dettagli concreti e sintassi parlata."
+      },
+      {
+        cat: "Testo Trap", icon: "🎤",
+        A: "Sotto le luci al neon della città che brilla,\nil mio cuore batte forte come una scintilla.\nCon le scarpe nuove cammino sul sentiero,\nverso il mio futuro luminoso e sincero.",
+        B: "Bro arrivo in piazza alle 9 col giubbotto nero,\nzero sbatti oggi ho il telefono a zero.\nMi chiamano tutti ma io resto nel mio,\nsto facendo strada senza dire addio.",
+        ai: "A",
+        explain: "Il Testo A è dell'AI: usa rime baciate scolastiche e metafore banali ('luci al neon', 'scintilla', 'futuro luminoso') che raramente si trovano nel rap/trap reale."
+      },
+      {
+        cat: "Recensione Videogioco", icon: "🎮",
+        A: "Gioco bellissimo però raga il boss finale è rotto, ci ho provato 15 volte e mi shotta sempre alla seconda fase. Per il resto 9/10, grafica assurda.",
+        B: "Questo titolo offre un'esperienza immersiva e coinvolgente, combinando meccaniche di gioco innovative con una grafica mozzafiato. Consigliato a tutti gli appassionati del genere!",
+        ai: "B",
+        explain: "Il Testo B è dell'AI: è pieno di aggettivi promozionali generici ('esperienza immersiva e coinvolgente', 'grafica mozzafiato') senza citare un singolo dettaglio reale del gioco."
+      },
+      {
+        cat: "Breve Racconto Horror", icon: "👻",
+        A: "Un brivido percorse la schiena di Marco mentre la porta cigolava lentamente nell'oscurità avvolgente. Un sussurro misterioso riecheggiò nel corridoio silenzioso, riempiendolo di un terrore indescrivibile.",
+        B: "Ho sentito bussare allo specchio del bagno. Ho riso pensando fosse uno scherzo di mia sorella, finché non mi sono ricordato che ero a casa da solo.",
+        ai: "A",
+        explain: "Il Testo A è dell'AI: abusa di cliché letterari e aggettivi ripetitivi ('oscurità avvolgente', 'sussurro misterioso', 'terrore indescrivibile')."
+      },
+      {
+        cat: "Messaggio sul gruppo di classe", icon: "💬",
+        A: "Raga ma domani la verifica di storia è fino a pagina 80 o 84?? Vi prego rispondete che sto andando in panico 😭",
+        B: "Ciao a tutti! Volevo gentilmente chiedere se qualcuno potesse confermare il programma esatto per la verifica di storia di domani. Grazie mille in anticipo per la collaborazione!",
+        ai: "B",
+        explain: "Il Testo B è dell'AI: è troppo educato e strutturato come un'email aziendale per essere un vero messaggio di studenti in panico la sera prima della verifica."
+      },
+      {
+        cat: "Recensione Pizzeria", icon: "🍕",
+        A: "La pizza era buona, impasto leggero, però abbiamo aspettato 40 minuti di sabato sera e il cameriere si è dimenticato le patatine. Ci torno solo in settimana.",
+        B: "Un vero trionfo di sapori autentici! L'impasto fragrante e gli ingredienti freschissimi creano una sinfonia perfetta per il palato. Un'esperienza culinaria indimenticabile!",
+        ai: "B",
+        explain: "Il Testo B è dell'AI: espressioni come 'trionfo di sapori' e 'sinfonia per il palato' sono classici marchi di fabbrica dei testi generati automaticamente."
+      },
+      {
+        cat: "Descrizione di un meme", icon: "😂",
+        A: "Quando la prof dice 'chiudete i libri' ma tu non l'avevi neanche aperto: *faccia di gatto perplesso*",
+        B: "Ecco una situazione comica in cui uno studente reagisce con ironia alla richiesta dell'insegnante di chiudere il libro di testo, evidenziando con umorismo la propria mancata preparazione.",
+        ai: "B",
+        explain: "Il Testo B è dell'AI: invece di fare la battuta, 'spiega' la battuta in modo analitico e distaccato."
+      },
+      {
+        cat: "Consiglio su una serie TV", icon: "📺",
+        A: "Guardati Stranger Things, i primi due episodi sembrano un po' lenti ma poi ti prende malissimo e fai le 2 di notte senza accorgertene.",
+        B: "Stranger Things rappresenta un capolavoro televisivo che mescola sapientemente nostalgia anni '80, mistero e amicizia, tenendo lo spettatore incollato allo schermo dall'inizio alla fine.",
+        ai: "B",
+        explain: "Il Testo B è dell'AI: usa la classica formula da riassunto critico ('mescola sapientemente X, Y e Z'), mentre il Testo A parla per esperienza personale."
+      }
+    ];
+
+    let turingIdx = 0;
+    let turingScore = 100;
+    let turingBet = 25;
+    let turingLocked = false;
+
+    function turingSetBet(val) {
+      if (turingLocked) return;
+      turingBet = val;
+      [10, 25, 50].forEach(b => {
+        const btn = document.getElementById('bet-' + b);
+        if (b === val) {
+          btn.className = 'turing-bet-btn px-3 py-1.5 rounded-lg font-arcade font-bold text-sm border bg-cyber-cyan text-black border-cyber-cyan';
+        } else {
+          btn.className = 'turing-bet-btn px-3 py-1.5 rounded-lg font-arcade font-bold text-sm border bg-slate-900 text-slate-400 border-slate-700 hover:border-slate-500';
+        }
+      });
+    }
+
+    function turingLoadRound() {
+      turingLocked = false;
+      const r = turingRounds[turingIdx];
+      document.getElementById('turing-round-num').textContent = `${turingIdx + 1} / ${turingRounds.length}`;
+      document.getElementById('turing-score').textContent = turingScore;
+      document.getElementById('turing-cat-icon').textContent = r.icon;
+      document.getElementById('turing-cat-title').textContent = r.cat;
+      document.getElementById('turing-text-A').textContent = r.A;
+      document.getElementById('turing-text-B').textContent = r.B;
+      document.getElementById('turing-feedback').classList.add('hidden');
+      document.getElementById('turing-opt-A').classList.remove('border-cyber-green', 'border-red-500', 'opacity-60');
+      document.getElementById('turing-opt-B').classList.remove('border-cyber-green', 'border-red-500', 'opacity-60');
+      turingSetBet(turingBet);
+    }
+
+    function turingAnswer(choice) {
+      if (turingLocked) return;
+      turingLocked = true;
+      const r = turingRounds[turingIdx];
+      const correct = (choice === r.ai);
+      const fb = document.getElementById('turing-feedback');
+      const fbTitle = document.getElementById('turing-fb-title');
+      const fbPts = document.getElementById('turing-fb-points');
+
+      if (correct) {
+        turingScore += turingBet;
+        fb.className = 'rounded-2xl p-6 border-2 space-y-3 bg-cyber-green/10 border-cyber-green';
+        fbTitle.textContent = `✅ ESATTO! Il Testo ${r.ai} era l'AI!`;
+        fbTitle.className = 'font-arcade text-xl font-black text-cyber-green';
+        fbPts.textContent = `+${turingBet} pt`;
+        fbPts.className = 'font-arcade font-bold text-lg px-3 py-1 rounded-lg bg-cyber-green/20 text-green-300';
+      } else {
+        turingScore = Math.max(0, turingScore - turingBet);
+        fb.className = 'rounded-2xl p-6 border-2 space-y-3 bg-red-500/10 border-red-500';
+        fbTitle.textContent = `❌ SBAGLIATO! L'AI era il Testo ${r.ai}.`;
+        fbTitle.className = 'font-arcade text-xl font-black text-red-400';
+        fbPts.textContent = `-${turingBet} pt`;
+        fbPts.className = 'font-arcade font-bold text-lg px-3 py-1 rounded-lg bg-red-500/20 text-red-300';
+      }
+
+      document.getElementById('turing-opt-' + r.ai).classList.add('border-cyber-green');
+      document.getElementById('turing-opt-' + (r.ai === 'A' ? 'B' : 'A')).classList.add('opacity-60');
+      document.getElementById('turing-score').textContent = turingScore;
+      document.getElementById('turing-fb-explain').textContent = r.explain;
+      fb.classList.remove('hidden');
+    }
+
+    function turingNextRound() {
+      turingIdx++;
+      if (turingIdx >= turingRounds.length) {
+        document.getElementById('turing-game-area').classList.add('hidden');
+        document.getElementById('turing-summary').classList.remove('hidden');
+        document.getElementById('turing-final-score').textContent = turingScore + ' pt';
+        let rank = "Principiante Digitale";
+        if (turingScore >= 300) rank = "🏆 Cacciatore di AI Leggendario!";
+        else if (turingScore >= 200) rank = "⚡ Detective Digitale Esperto";
+        else if (turingScore >= 120) rank = "👍 Buon Osservatore";
+        document.getElementById('turing-final-rank').textContent = rank;
+      } else {
+        turingLoadRound();
+      }
+    }
+
+    function turingRestart() {
+      turingIdx = 0;
+      turingScore = 100;
+      turingBet = 25;
+      document.getElementById('turing-summary').classList.add('hidden');
+      document.getElementById('turing-game-area').classList.remove('hidden');
+      turingLoadRound();
+    }
+
+    // ---------- GAME 3: ESCAPE ROOM ----------
+    let escCurrentLvl = 1;
+    let escTimeLeft = 20 * 60; // 20 mins
+    let escTimerInterval = null;
+    let escFinished = false;
+
+    function escStartTimer() {
+      if (escTimerInterval) clearInterval(escTimerInterval);
+      escTimerInterval = setInterval(() => {
+        escTimeLeft--;
+        const m = String(Math.floor(escTimeLeft / 60)).padStart(2, '0');
+        const s = String(escTimeLeft % 60).padStart(2, '0');
+        document.getElementById('esc-timer').textContent = `${m}:${s}`;
+        if (escTimeLeft <= 0) {
+          clearInterval(escTimerInterval);
+          document.getElementById('esc-timer').textContent = "00:00";
+          document.getElementById('esc-timer').classList.add('text-red-500');
+        }
+      }, 1000);
+    }
+
+    function escUpdateStepsUI() {
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById('esc-step-' + i);
+        if (i < escCurrentLvl || escFinished) {
+          el.className = 'p-3 rounded-xl border font-mono text-xs sm:text-sm font-bold text-center bg-cyber-green/20 border-cyber-green text-cyber-green';
+        } else if (i === escCurrentLvl) {
+          el.className = 'p-3 rounded-xl border font-mono text-xs sm:text-sm font-bold text-center bg-cyber-cyan/20 border-cyber-cyan text-white';
+        } else {
+          el.className = 'p-3 rounded-xl border font-mono text-xs sm:text-sm font-bold text-center bg-slate-900 border-slate-800 text-slate-500';
+        }
+      }
+    }
+
+    function escPhishHint(part) {
+      const box = document.getElementById('esc-phish-clue');
+      box.classList.remove('hidden');
+      if (part === 'mittente') box.innerHTML = '🔍 <strong>Ottimo occhio!</strong> Le scuole italiane usano domini <code>.edu.it</code>, NON <code>scuola-sicura-login.ru</code>! Inserisci quel dominio qui sotto.';
+      if (part === 'oggetto') box.innerHTML = '⚠️ <strong>Indizio:</strong> Tutto in MAIUSCOLO e tono di urgenza servono a farti andare nel panico. Ora controlla bene il <strong>mittente</strong>!';
+      if (part === 'link') box.innerHTML = '🚫 <strong>Pericolo:</strong> Mai cliccare su link sospetti che chiedono password! Controlla l\'indirizzo del <strong>mittente</strong> in alto.';
+    }
+
+    function escUpdateCaesar() {
+      const shift = parseInt(document.getElementById('caesar-slider').value, 10);
+      document.getElementById('caesar-shift-val').textContent = shift;
+      const cipher = "ILUHZDOO";
+      let out = "";
+      for (let c of cipher) {
+        let code = ((c.charCodeAt(0) - 65 - shift + 26) % 26) + 65;
+        out += String.fromCharCode(code);
+      }
+      document.getElementById('caesar-preview').textContent = out;
+    }
+
+    function escCheckLevel(lvl) {
+      const val = document.getElementById('esc-input-' + lvl).value.trim().toLowerCase();
+      const err = document.getElementById('esc-err-' + lvl);
+      let ok = false;
+
+      if (lvl === 1) ok = (val === 'scuola-sicura-login.ru' || val === '@scuola-sicura-login.ru' || val === 'segreteria@scuola-sicura-login.ru');
+      if (lvl === 2) ok = (val === 'firewall');
+      if (lvl === 3) ok = (val === '5297');
+      if (lvl === 4) ok = (val === 'rex1984');
+
+      if (ok) {
+        err.classList.add('hidden');
+        document.getElementById('esc-lvl-' + lvl).classList.add('hidden');
+        if (lvl < 4) {
+          escCurrentLvl = lvl + 1;
+          document.getElementById('esc-lvl-' + escCurrentLvl).classList.remove('hidden');
+        } else {
+          escFinished = true;
+          clearInterval(escTimerInterval);
+          const used = (20 * 60) - escTimeLeft;
+          const m = String(Math.floor(used / 60)).padStart(2, '0');
+          const s = String(used % 60).padStart(2, '0');
+          document.getElementById('esc-time-used').textContent = `${m}:${s}`;
+          document.getElementById('esc-victory').classList.remove('hidden');
+        }
+        escUpdateStepsUI();
+      } else {
+        err.textContent = '❌ Codice errato! Riprova controllando bene gli indizi.';
+        err.classList.remove('hidden');
+        document.getElementById('esc-input-' + lvl).classList.add('animate-shake');
+        setTimeout(() => document.getElementById('esc-input-' + lvl).classList.remove('animate-shake'), 400);
+      }
+    }
+
+    function escReset() {
+      clearInterval(escTimerInterval);
+      escTimerInterval = null;
+      escTimeLeft = 20 * 60;
+      escCurrentLvl = 1;
+      escFinished = false;
+      document.getElementById('esc-timer').textContent = '20:00';
+      document.getElementById('esc-timer').classList.remove('text-red-500');
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('esc-lvl-' + i).classList.add('hidden');
+        document.getElementById('esc-input-' + i).value = '';
+        document.getElementById('esc-err-' + i).classList.add('hidden');
+      }
+      document.getElementById('esc-lvl-1').classList.remove('hidden');
+      document.getElementById('esc-victory').classList.add('hidden');
+      document.getElementById('esc-phish-clue').classList.add('hidden');
+      document.getElementById('caesar-slider').value = 0;
+      escUpdateCaesar();
+      escUpdateStepsUI();
+      escStartTimer();
+    }
+
+    // ---------- GAME 4: L'ALGORITMO UMANO ----------
+    const algoTopics = [
+      { name: "CALCIO", emoji: "⚽" },
+      { name: "ANIME", emoji: "⛩️" },
+      { name: "CUCINA", emoji: "🍝" },
+      { name: "PRANK", emoji: "🤡" },
+      { name: "GATTINI", emoji: "🐱" },
+      { name: "GAMING", emoji: "🎮" },
+      { name: "TRAP", emoji: "🎤" },
+      { name: "CRONACA", emoji: "📰" },
+      { name: "MODA", emoji: "👟" },
+      { name: "SCIENZA", emoji: "🧪" }
+    ];
+    let algoStreak = 0;
+    let algoSeconds = 0;
+    let algoInterval = null;
+
+    function algoDrawTopic() {
+      const t = algoTopics[Math.floor(Math.random() * algoTopics.length)];
+      document.getElementById('algo-topic-emoji').textContent = t.emoji;
+      document.getElementById('algo-topic-name').textContent = t.name;
+    }
+
+    function algoToggleWatch() {
+      const btn = document.getElementById('algo-watch-btn');
+      if (algoInterval) {
+        clearInterval(algoInterval);
+        algoInterval = null;
+        btn.textContent = '▶ Riprendi';
+      } else {
+        btn.textContent = '⏸ Pausa';
+        algoInterval = setInterval(() => {
+          algoSeconds++;
+          const m = String(Math.floor(algoSeconds / 60)).padStart(2, '0');
+          const s = String(algoSeconds % 60).padStart(2, '0');
+          document.getElementById('algo-stopwatch').textContent = `${m}:${s}`;
+        }, 1000);
+      }
+    }
+
+    function algoVote(isLike) {
+      if (isLike) {
+        if (algoStreak < 5) algoStreak++;
+      } else {
+        algoStreak = 0;
+      }
+      document.getElementById('algo-streak-text').textContent = `${algoStreak} / 5`;
+      for (let i = 1; i <= 5; i++) {
+        const dot = document.getElementById('algo-dot-' + i);
+        if (i <= algoStreak) {
+          dot.className = 'h-4 rounded-full bg-cyber-green shadow-md shadow-cyber-green/50 transition-all';
+        } else {
+          dot.className = 'h-4 rounded-full bg-slate-800 border border-slate-700 transition-all';
+        }
+      }
+      if (algoStreak === 5) {
+        if (algoInterval) algoToggleWatch();
+        document.getElementById('algo-win-box').classList.remove('hidden');
+      } else {
+        document.getElementById('algo-win-box').classList.add('hidden');
+      }
+    }
+
+    function algoReset() {
+      if (algoInterval) clearInterval(algoInterval);
+      algoInterval = null;
+      algoSeconds = 0;
+      algoStreak = 0;
+      document.getElementById('algo-stopwatch').textContent = '00:00';
+      document.getElementById('algo-watch-btn').textContent = '▶ Start';
+      document.getElementById('algo-topic-emoji').textContent = '🎬';
+      document.getElementById('algo-topic-name').textContent = 'PREMI ESTRAI';
+      algoVote(false);
+    }
+
+    // ---------- GAME 5: DEBUGGA IL ROBOT ----------
+    const robMissions = [
+      "Fai camminare il Robot dalla cattedra fino alla porta senza toccare nessun banco.",
+      "Fai prendere un pennarello dalla cattedra e disegnare un quadrato sulla lavagna.",
+      "Fai preparare un panino immaginario: prendi il pane, metti il prosciutto, chiudi il panino.",
+      "Fai sedere il Robot su una sedia vuota partendo in piedi girato di spalle.",
+      "Fai raccogliere una penna caduta a terra e consegnarla a un compagno in ultima fila."
+    ];
+    let robBugs = 0;
+
+    function robotSwitchMode(mode) {
+      const gridEl = document.getElementById('robot-mode-grid');
+      const classEl = document.getElementById('robot-mode-class');
+      const tabGrid = document.getElementById('tab-robot-grid');
+      const tabClass = document.getElementById('tab-robot-class');
+
+      if (mode === 'grid') {
+        gridEl.classList.remove('hidden');
+        classEl.classList.add('hidden');
+        classEl.classList.remove('grid');
+        tabGrid.className = 'px-4 py-2 rounded-lg font-bold text-sm transition bg-amber-400 text-black';
+        tabClass.className = 'px-4 py-2 rounded-lg font-bold text-sm transition text-slate-400 hover:text-white';
+      } else {
+        gridEl.classList.add('hidden');
+        classEl.classList.remove('hidden');
+        classEl.classList.add('grid');
+        tabClass.className = 'px-4 py-2 rounded-lg font-bold text-sm transition bg-amber-400 text-black';
+        tabGrid.className = 'px-4 py-2 rounded-lg font-bold text-sm transition text-slate-400 hover:text-white';
+      }
+    }
+
+    function robNewMission() {
+      const m = robMissions[Math.floor(Math.random() * robMissions.length)];
+      document.getElementById('rob-mission-text').textContent = m;
+    }
+
+    function robTriggerCrash() {
+      robBugs++;
+      const el = document.getElementById('rob-bug-count');
+      el.textContent = robBugs;
+      el.classList.add('animate-shake', 'text-red-500');
+      setTimeout(() => el.classList.remove('animate-shake', 'text-red-500'), 400);
+    }
+
+    function robResetBugs() {
+      robBugs = 0;
+      document.getElementById('rob-bug-count').textContent = '0';
+    }
+
+    // 5x5 Grid Simulator Logic
+    // dir: 0=UP, 1=RIGHT, 2=DOWN, 3=LEFT
+    const robLevels = [
+      {
+        start: { x: 0, y: 4, dir: 1 },
+        goal: { x: 4, y: 2 },
+        walls: [{x:2,y:4}, {x:2,y:3}, {x:2,y:2}]
+      },
+      {
+        start: { x: 0, y: 0, dir: 1 },
+        goal: { x: 4, y: 4 },
+        walls: [{x:1,y:0}, {x:1,y:1}, {x:1,y:2}, {x:3,y:4}, {x:3,y:3}, {x:3,y:2}]
+      },
+      {
+        start: { x: 0, y: 4, dir: 0 },
+        goal: { x: 4, y: 0 },
+        walls: [{x:0,y:2}, {x:1,y:2}, {x:2,y:2}, {x:2,y:1}, {x:3,y:3}, {x:4,y:3}, {x:3,y:0}]
+      }
+    ];
+
+    let robLvlIdx = 0;
+    let robPos = { x: 0, y: 4, dir: 1 };
+    let robCmds = [];
+    let robRunning = false;
+
+    function robLoadLevel(idx) {
+      if (robRunning) return;
+      robLvlIdx = idx;
+      document.getElementById('rob-lvl-num').textContent = idx + 1;
+      robCmds = [];
+      robResetPos();
+      robRenderCmds();
+    }
+
+    function robResetPos() {
+      if (robRunning) return;
+      const lvl = robLevels[robLvlIdx];
+      robPos = { ...lvl.start };
+      robSetStatus('Porta il Robot 🤖 fino al Panino 🥪 evitando i banchi 🧱!', 'neutral');
+      robRenderGrid();
+    }
+
+    function robSetStatus(msg, type) {
+      const el = document.getElementById('rob-status');
+      el.textContent = msg;
+      if (type === 'win') el.className = 'w-full text-center p-3 rounded-xl bg-cyber-green/20 border border-cyber-green text-sm font-bold text-green-300';
+      else if (type === 'crash') el.className = 'w-full text-center p-3 rounded-xl bg-red-500/20 border border-red-500 text-sm font-bold text-red-300 animate-shake';
+      else el.className = 'w-full text-center p-3 rounded-xl bg-slate-900 border border-slate-700 text-sm font-bold text-slate-300';
+    }
+
+    function robRenderGrid() {
+      const grid = document.getElementById('rob-grid');
+      const lvl = robLevels[robLvlIdx];
+      const arrows = ['⬆️', '➡️', '⬇️', '⬅️'];
+      let html = '';
+
+      for (let y = 0; y < 5; y++) {
+        for (let x = 0; x < 5; x++) {
+          const isRobot = (robPos.x === x && robPos.y === y);
+          const isGoal = (lvl.goal.x === x && lvl.goal.y === y);
+          const isWall = lvl.walls.some(w => w.x === x && w.y === y);
+
+          let cellClass = 'bg-slate-900/90 border border-slate-800';
+          let content = '';
+
+          if (isWall) {
+            cellClass = 'bg-slate-800 border border-slate-600';
+            content = '<span class="text-2xl">🧱</span>';
+          } else if (isRobot) {
+            cellClass = 'bg-cyber-cyan/25 border-2 border-cyber-cyan shadow-md shadow-cyber-cyan/30';
+            content = `<div class="flex flex-col items-center leading-none"><span class="text-xl">🤖</span><span class="text-xs mt-0.5">${arrows[robPos.dir]}</span></div>`;
+          } else if (isGoal) {
+            cellClass = 'bg-amber-400/20 border-2 border-amber-400';
+            content = '<span class="text-2xl">🥪</span>';
+          }
+
+          html += `<div class="rounded-xl flex items-center justify-center ${cellClass} transition-all">${content}</div>`;
+        }
+      }
+      grid.innerHTML = html;
+    }
+
+    function robAddCmd(cmd) {
+      if (robRunning || robCmds.length >= 24) return;
+      robCmds.push(cmd);
+      robRenderCmds();
+    }
+
+    function robPopCmd() {
+      if (robRunning) return;
+      robCmds.pop();
+      robRenderCmds();
+    }
+
+    function robClearCmds() {
+      if (robRunning) return;
+      robCmds = [];
+      robRenderCmds();
+    }
+
+    function robRenderCmds(activeIdx = -1) {
+      const container = document.getElementById('rob-cmd-list');
+      document.getElementById('rob-cmd-count').textContent = robCmds.length;
+      if (robCmds.length === 0) {
+        container.innerHTML = '<span class="text-slate-500 text-sm italic">Clicca i pulsanti qui sopra per aggiungere istruzioni...</span>';
+        return;
+      }
+      const labels = { FWD: '⬆️ AVANTI', LEFT: '↩️ SX', RIGHT: '↪️ DX' };
+      container.innerHTML = robCmds.map((c, i) => `
+        <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${i === activeIdx ? 'bg-amber-400 text-black border-amber-300 scale-105' : 'bg-slate-800 text-slate-200 border-slate-700'} transition">
+          ${i + 1}. ${labels[c]}
+        </span>
+      `).join('');
+    }
+
+    async function robRun() {
+      if (robRunning || robCmds.length === 0) return;
+      robRunning = true;
+      const lvl = robLevels[robLvlIdx];
+      robPos = { ...lvl.start };
+      robRenderGrid();
+      robSetStatus('⚙️ Esecuzione codice in corso...', 'neutral');
+
+      for (let i = 0; i < robCmds.length; i++) {
+        robRenderCmds(i);
+        await new Promise(r => setTimeout(r, 420));
+
+        const cmd = robCmds[i];
+        if (cmd === 'LEFT') {
+          robPos.dir = (robPos.dir + 3) % 4;
+        } else if (cmd === 'RIGHT') {
+          robPos.dir = (robPos.dir + 1) % 4;
+        } else if (cmd === 'FWD') {
+          let nx = robPos.x;
+          let ny = robPos.y;
+          if (robPos.dir === 0) ny--;
+          if (robPos.dir === 1) nx++;
+          if (robPos.dir === 2) ny++;
+          if (robPos.dir === 3) nx--;
+
+          const outOfBounds = (nx < 0 || nx > 4 || ny < 0 || ny > 4);
+          const hitWall = lvl.walls.some(w => w.x === nx && w.y === ny);
+
+          if (outOfBounds || hitWall) {
+            robSetStatus(`💥 CRASH al passo ${i + 1}! Il robot ha sbattuto. Fai debugging!`, 'crash');
+            robRunning = false;
+            return;
+          }
+          robPos.x = nx;
+          robPos.y = ny;
+        }
+
+        robRenderGrid();
+
+        if (robPos.x === lvl.goal.x && robPos.y === lvl.goal.y) {
+          robSetStatus('🎉 MISSIONE COMPIUTA! Il Robot ha conquistato il panino 🥪!', 'win');
+          robRunning = false;
+          return;
+        }
+      }
+
+      robSetStatus('🤔 Codice terminato, ma il Robot non ha raggiunto il panino. Aggiungi o modifica i blocchi!', 'crash');
+      robRunning = false;
+    }
+
+    // ---------- INIT ON LOAD ----------
+    window.onload = function() {
+      pbRenderScoreboard();
+      turingLoadRound();
+      escUpdateStepsUI();
+      robLoadLevel(0);
+    };
+  </script>
+</body>
+</html>
